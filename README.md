@@ -88,3 +88,39 @@ Opening the file directly (`file://`) also works, but the service worker is skip
 ## Deployment
 
 The app is hosted on GitHub Pages from the `main` branch. After changing `radio.html` or `sw.js`, bump `CACHE_NAME` in `sw.js` (for example `radio-v2` to `radio-v3`) so installed copies pick up the new version, then hard-reload the page.
+
+## Native iOS app with CarPlay
+
+The `ios/` folder holds a native Swift version of the player (SwiftUI on the phone, CarPlay templates in the car), built with [xtool](https://xtool.sh) as a SwiftPM project. It has the same presets, "add a preset" and Play/Pause/Refresh, plus background audio, lock-screen controls and next/previous station.
+
+```
+ios/
+├── Package.swift           # SwiftPM package (one library product = the app)
+├── xtool.yml               # Bundle ID, Info.plist, entitlements, icon
+├── Config/                 # Info.plist (CarPlay scene, background audio) and entitlements
+├── Resources/AppIcon.png
+└── Sources/WebRadio/
+    ├── Models/             # Station, StationStore (presets + saved stations)
+    ├── Audio/              # RadioPlayer (AVPlayer, Now Playing, remote commands)
+    ├── CarPlay/            # CarPlaySceneDelegate (station list + Now Playing)
+    └── Views/              # Phone UI
+```
+
+### Running it
+
+With xtool set up (`xtool setup`) and an iPhone connected:
+
+```bash
+cd ios
+xtool dev
+```
+
+This builds, signs with your Apple ID and installs the app on the phone. `xtool dev build` only builds (`ios/xtool/WebRadio.app`), and `xtool dev generate-xcode-project` creates an Xcode project if you want to use Xcode or the CarPlay simulator (Simulator menu: **I/O > External Displays > CarPlay**).
+
+If `xcode-select -p` points at the Command Line Tools, prefix the commands with `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer`.
+
+### CarPlay in a real car
+
+CarPlay audio apps need the `com.apple.developer.carplay-audio` entitlement, which Apple grants per developer account: request it at https://developer.apple.com/contact/carplay/. Without it in the provisioning profile, the app runs on the phone but does not appear on the car screen.
+
+To add a built-in station, add a line to `Station.builtIn` in `ios/Sources/WebRadio/Models/Station.swift`.
