@@ -1,4 +1,8 @@
+.DS_Store
+/.build
+/Packages
+/xtool
 xcuserdata/
-*.xcuserstate
 DerivedData/
-build/
+*.xcodeproj
+.swiftpm/

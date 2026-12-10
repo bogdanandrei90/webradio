@@ -91,13 +91,15 @@ The app is hosted on GitHub Pages from the `main` branch. After changing `radio.
 
 ## Native iOS app with CarPlay
 
-The `ios/` folder holds a native Swift version of the player (SwiftUI on the phone, CarPlay templates in the car). It has the same presets, "add a preset" and Play/Pause/Refresh, plus background audio, lock-screen controls and next/previous station.
+The `ios/` folder holds a native Swift version of the player (SwiftUI on the phone, CarPlay templates in the car), built with [xtool](https://xtool.sh) as a SwiftPM project. It has the same presets, "add a preset" and Play/Pause/Refresh, plus background audio, lock-screen controls and next/previous station.
 
 ```
 ios/
-├── WebRadio.xcodeproj
+├── Package.swift           # SwiftPM package (one library product = the app)
+├── xtool.yml               # Bundle ID, Info.plist, entitlements, icon
 ├── Config/                 # Info.plist (CarPlay scene, background audio) and entitlements
-└── WebRadio/
+├── Resources/AppIcon.png
+└── Sources/WebRadio/
     ├── Models/             # Station, StationStore (presets + saved stations)
     ├── Audio/              # RadioPlayer (AVPlayer, Now Playing, remote commands)
     ├── CarPlay/            # CarPlaySceneDelegate (station list + Now Playing)
@@ -106,12 +108,19 @@ ios/
 
 ### Running it
 
-1. Open `ios/WebRadio.xcodeproj` in Xcode 16 or newer (iOS 17+ target).
-2. Pick an iPhone simulator and run.
-3. In the Simulator menu choose **I/O > External Displays > CarPlay** to open the CarPlay screen, then open **Radio**.
+With xtool set up (`xtool setup`) and an iPhone connected:
 
-### Running on a real car or phone
+```bash
+cd ios
+xtool dev
+```
 
-CarPlay audio apps need the `com.apple.developer.carplay-audio` entitlement, which Apple grants per developer account: request it at https://developer.apple.com/contact/carplay/, then create a provisioning profile that includes it and set your team in the target's Signing settings. Without it the app only shows up in the CarPlay simulator. To run on a phone without CarPlay in the meantime, remove the entitlement from `Config/WebRadio.entitlements`.
+This builds, signs with your Apple ID and installs the app on the phone. `xtool dev build` only builds (`ios/xtool/WebRadio.app`), and `xtool dev generate-xcode-project` creates an Xcode project if you want to use Xcode or the CarPlay simulator (Simulator menu: **I/O > External Displays > CarPlay**).
 
-To add a built-in station, add a line to `Station.builtIn` in `ios/WebRadio/Models/Station.swift`.
+If `xcode-select -p` points at the Command Line Tools, prefix the commands with `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer`.
+
+### CarPlay in a real car
+
+CarPlay audio apps need the `com.apple.developer.carplay-audio` entitlement, which Apple grants per developer account: request it at https://developer.apple.com/contact/carplay/. Without it in the provisioning profile, the app runs on the phone but does not appear on the car screen.
+
+To add a built-in station, add a line to `Station.builtIn` in `ios/Sources/WebRadio/Models/Station.swift`.

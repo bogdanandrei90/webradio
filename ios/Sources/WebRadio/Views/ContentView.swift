@@ -141,9 +141,9 @@ private struct StationRow: View {
             HStack(spacing: 12) {
                 Image(systemName: "music.note")
                     .font(.headline)
-                    .foregroundStyle(Color.accentColor)
+                    .foregroundStyle(Color.radioAccent)
                     .frame(width: 40, height: 40)
-                    .background(Color.accentColor.opacity(0.12), in: RoundedRectangle(cornerRadius: 12))
+                    .background(Color.radioAccent.opacity(0.12), in: RoundedRectangle(cornerRadius: 12))
 
                 VStack(alignment: .leading, spacing: 2) {
                     Text(station.name)
@@ -168,7 +168,7 @@ private struct StationRow: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .listRowBackground(isSelected ? Color.accentColor.opacity(0.1) : nil)
+        .listRowBackground(isSelected ? Color.radioAccent.opacity(0.1) : nil)
     }
 }
 

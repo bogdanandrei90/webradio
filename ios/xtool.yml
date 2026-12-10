@@ -1,0 +1,6 @@
+version: 1
+bundleID: com.bogdanandrei.webradio
+product: WebRadio
+infoPath: Config/Info.plist
+entitlementsPath: Config/WebRadio.entitlements
+iconPath: Resources/AppIcon.png

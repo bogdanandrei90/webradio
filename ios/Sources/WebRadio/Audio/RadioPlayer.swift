@@ -255,7 +255,7 @@ final class RadioPlayer {
 
     /// Built outside the main actor: MediaPlayer calls the image handler on its own queue.
     private nonisolated static func makeArtwork() -> MPMediaItemArtwork? {
-        guard let image = UIImage(named: "Artwork") else { return nil }
+        guard let image = UIImage(named: "Artwork", in: .module, with: nil) else { return nil }
         return MPMediaItemArtwork(boundsSize: image.size) { _ in image }
     }
 }

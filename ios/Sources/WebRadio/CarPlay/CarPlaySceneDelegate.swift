@@ -5,6 +5,7 @@ import UIKit
 /// The CarPlay interface: a list of stations, and the system Now Playing screen.
 /// Referenced from Info.plist (CPTemplateApplicationSceneSessionRoleApplication).
 @MainActor
+@objc(CarPlaySceneDelegate)
 final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegate {
     private var interfaceController: CPInterfaceController?
     private var listTemplate: CPListTemplate?
