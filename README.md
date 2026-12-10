@@ -88,3 +88,30 @@ Opening the file directly (`file://`) also works, but the service worker is skip
 ## Deployment
 
 The app is hosted on GitHub Pages from the `main` branch. After changing `radio.html` or `sw.js`, bump `CACHE_NAME` in `sw.js` (for example `radio-v2` to `radio-v3`) so installed copies pick up the new version, then hard-reload the page.
+
+## Native iOS app with CarPlay
+
+The `ios/` folder holds a native Swift version of the player (SwiftUI on the phone, CarPlay templates in the car). It has the same presets, "add a preset" and Play/Pause/Refresh, plus background audio, lock-screen controls and next/previous station.
+
+```
+ios/
+├── WebRadio.xcodeproj
+├── Config/                 # Info.plist (CarPlay scene, background audio) and entitlements
+└── WebRadio/
+    ├── Models/             # Station, StationStore (presets + saved stations)
+    ├── Audio/              # RadioPlayer (AVPlayer, Now Playing, remote commands)
+    ├── CarPlay/            # CarPlaySceneDelegate (station list + Now Playing)
+    └── Views/              # Phone UI
+```
+
+### Running it
+
+1. Open `ios/WebRadio.xcodeproj` in Xcode 16 or newer (iOS 17+ target).
+2. Pick an iPhone simulator and run.
+3. In the Simulator menu choose **I/O > External Displays > CarPlay** to open the CarPlay screen, then open **Radio**.
+
+### Running on a real car or phone
+
+CarPlay audio apps need the `com.apple.developer.carplay-audio` entitlement, which Apple grants per developer account: request it at https://developer.apple.com/contact/carplay/, then create a provisioning profile that includes it and set your team in the target's Signing settings. Without it the app only shows up in the CarPlay simulator. To run on a phone without CarPlay in the meantime, remove the entitlement from `Config/WebRadio.entitlements`.
+
+To add a built-in station, add a line to `Station.builtIn` in `ios/WebRadio/Models/Station.swift`.
